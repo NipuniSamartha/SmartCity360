@@ -1,0 +1,75 @@
+classDiagram
+    direction TB
+    title Part A - Decorator Pattern (Dynamic Security Wrappers for Data Streams)
+
+    class DataStream {
+        <<interface>>
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+        +getStreamId() String
+    }
+
+    class EnergyMeterDataStream {
+        -meterId: String
+        +EnergyMeterDataStream(meterId: String)
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+        +getStreamId() String
+    }
+
+    class DataStreamSecurityDecorator {
+        <<abstract>>
+        #wrappedStream: DataStream
+        +DataStreamSecurityDecorator(wrappedStream: DataStream)
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+        +getStreamId() String
+    }
+
+    class AuthenticationDecorator {
+        -SECRET_KEY: String
+        +AuthenticationDecorator(wrappedStream: DataStream)
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+        -generateHmac(data: String) String
+    }
+
+    class EncryptionDecorator {
+        -ENCRYPTION_ALGORITHM: String
+        -AES_KEY: byte[]
+        +EncryptionDecorator(wrappedStream: DataStream)
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+    }
+
+    class CompressionDecorator {
+        -PREFIX: String
+        +CompressionDecorator(wrappedStream: DataStream)
+        +writeData(rawData: String) String
+        +readData(securedData: String) String
+        +getSecurityLayers() List~String~
+    }
+
+    class StreamPipelineBuilder {
+        -currentStream: DataStream
+        +forMeter(meterId: String)$ StreamPipelineBuilder
+        +withAuthentication() StreamPipelineBuilder
+        +withEncryption() StreamPipelineBuilder
+        +withCompression() StreamPipelineBuilder
+        +build() DataStream
+    }
+
+    DataStream <|.. EnergyMeterDataStream : implements (Concrete Component)
+    DataStream <|.. DataStreamSecurityDecorator : implements (Base Decorator)
+    DataStreamSecurityDecorator o--> DataStream : wraps (1)
+
+    DataStreamSecurityDecorator <|-- AuthenticationDecorator : extends (Concrete Decorator 1)
+    DataStreamSecurityDecorator <|-- EncryptionDecorator : extends (Concrete Decorator 2)
+    DataStreamSecurityDecorator <|-- CompressionDecorator : extends (Concrete Decorator 3)
+
+    StreamPipelineBuilder ..> DataStream : constructs

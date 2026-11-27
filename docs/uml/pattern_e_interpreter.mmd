@@ -1,0 +1,125 @@
+classDiagram
+    direction TB
+    title Part E - Interpreter Pattern (City Policy Rules Mini-Language DSL)
+
+    class Expression {
+        <<interface / Abstract Expression>>
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class ComparisonExpression {
+        <<Terminal Expression>>
+        -variableName: String
+        -operator: String
+        -literalValue: String
+        +ComparisonExpression(var: String, op: String, val: String)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class TimeRangeExpression {
+        <<Terminal Expression>>
+        -variableName: String
+        -startRange: double
+        -endRange: double
+        +TimeRangeExpression(var: String, start: double, end: double)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class BooleanLiteralExpression {
+        <<Terminal Expression>>
+        -value: boolean
+        +BooleanLiteralExpression(value: boolean)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class AndExpression {
+        <<Non-Terminal Expression>>
+        -left: Expression
+        -right: Expression
+        +AndExpression(left: Expression, right: Expression)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class OrExpression {
+        <<Non-Terminal Expression>>
+        -left: Expression
+        -right: Expression
+        +OrExpression(left: Expression, right: Expression)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class NotExpression {
+        <<Non-Terminal Expression>>
+        -expression: Expression
+        +NotExpression(expression: Expression)
+        +interpret(context: PolicyContext) boolean
+        +toDslString() String
+    }
+
+    class PolicyContext {
+        <<Context>>
+        -variables: Map~String, Object~
+        +setVariable(name: String, value: Object) void
+        +getVariable(name: String) Object
+        +getNumeric(name: String) Double
+        +getString(name: String) String
+        +getBoolean(name: String) Boolean
+    }
+
+    class PolicyDslParser {
+        -tokens: List~String~
+        -current: int
+        +parse(dslText: String)$ Expression
+        -parseExpression() Expression
+        -parseOr() Expression
+        -parseAnd() Expression
+        -parseUnary() Expression
+        -parsePrimary() Expression
+        -tokenize(input: String)$ List~String~
+    }
+
+    class PolicyRule {
+        -id: String
+        -name: String
+        -category: String
+        -description: String
+        -dslExpression: String
+        -severity: String
+        -penaltyOrAction: String
+        -active: boolean
+    }
+
+    class PolicyEvaluationResult {
+        -ruleId: String
+        -ruleName: String
+        -dslExpression: String
+        -matched: boolean
+        -resultStatus: String
+        -message: String
+        -triggeredAction: String
+        -evaluationTrace: String
+    }
+
+    Expression <|.. ComparisonExpression : implements
+    Expression <|.. TimeRangeExpression : implements
+    Expression <|.. BooleanLiteralExpression : implements
+    Expression <|.. AndExpression : implements
+    Expression <|.. OrExpression : implements
+    Expression <|.. NotExpression : implements
+
+    AndExpression o--> Expression : left (1)
+    AndExpression o--> Expression : right (1)
+    OrExpression o--> Expression : left (1)
+    OrExpression o--> Expression : right (1)
+    NotExpression o--> Expression : inner (1)
+
+    Expression ..> PolicyContext : evaluates against
+    PolicyDslParser ..> Expression : produces AST
+    PolicyRule ..> PolicyDslParser : parsed by
+    PolicyEvaluationResult ..> PolicyRule : records outcome

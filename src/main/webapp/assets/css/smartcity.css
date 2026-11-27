@@ -1,0 +1,314 @@
+/* ==========================================================================
+   SmartCity360 - Municipal Design Theme
+   JIAT Object Oriented Design Patterns II Final Assessment
+   ========================================================================== */
+
+:root {
+    --sc-primary: #0f172a;
+    --sc-secondary: #1e293b;
+    --sc-accent: #0ea5e9;
+    --sc-accent-hover: #0284c7;
+    --sc-success: #10b981;
+    --sc-warning: #f59e0b;
+    --sc-danger: #ef4444;
+    --sc-info: #06b6d4;
+    --sc-bg: #f8fafc;
+    --sc-card-bg: #ffffff;
+    --sc-text-main: #1e293b;
+    --sc-text-muted: #64748b;
+    --sc-border: #e2e8f0;
+    --sc-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--sc-font);
+    background-color: var(--sc-bg);
+    color: var(--sc-text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar-sc {
+    background-color: var(--sc-primary);
+    border-bottom: 2px solid #334155;
+    padding: 0.75rem 1.5rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #f8fafc !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand .brand-badge {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-nav .nav-link.active {
+    border-left: 3px solid var(--sc-accent);
+}
+
+/* Page Header */
+.page-title-box {
+    background: #ffffff;
+    padding: 1.5rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--sc-border);
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--sc-primary);
+    margin-bottom: 0.25rem;
+}
+
+.pattern-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid #bae6fd;
+}
+
+/* Cards */
+.sc-card {
+    background: var(--sc-card-bg);
+    border: 1px solid var(--sc-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 1.5rem;
+}
+
+.sc-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sc-card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--sc-border);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--sc-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sc-card-body {
+    padding: 1.25rem;
+}
+
+/* Metric KPI Cards */
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--sc-border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.kpi-card.kpi-blue::after { background-color: var(--sc-accent); }
+.kpi-card.kpi-green::after { background-color: var(--sc-success); }
+.kpi-card.kpi-orange::after { background-color: var(--sc-warning); }
+.kpi-card.kpi-purple::after { background-color: #8b5cf6; }
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.kpi-blue .kpi-icon { background-color: #e0f2fe; color: #0284c7; }
+.kpi-green .kpi-icon { background-color: #d1fae5; color: #059669; }
+.kpi-orange .kpi-icon { background-color: #fef3c7; color: #d97706; }
+.kpi-purple .kpi-icon { background-color: #ede9fe; color: #7c3aed; }
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--sc-primary);
+    line-height: 1.2;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    color: var(--sc-text-muted);
+    font-weight: 500;
+}
+
+/* Zone Hierarchy Tree Visuals (Composite Pattern) */
+.tree-node {
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    background: #f8fafc;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.tree-node:hover {
+    background: #f1f5f9;
+}
+
+.tree-node-city {
+    background: #e2e8f0;
+    border-left: 4px solid #1e293b;
+    font-weight: 700;
+}
+
+.tree-node-district {
+    margin-left: 1.5rem;
+    background: #f1f5f9;
+    border-left: 4px solid var(--sc-accent);
+    font-weight: 600;
+}
+
+.tree-node-street {
+    margin-left: 3rem;
+    background: #ffffff;
+    border-left: 4px solid var(--sc-success);
+    font-weight: 500;
+}
+
+.tree-node-building {
+    margin-left: 4.5rem;
+    background: #ffffff;
+    border-left: 4px solid #f59e0b;
+    font-size: 0.9rem;
+}
+
+/* Pipeline Step Visualizer (Decorator Pattern) */
+.pipeline-step {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--sc-border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pipeline-step.step-auth { border-left: 4px solid #10b981; }
+.pipeline-step.step-enc { border-left: 4px solid #3b82f6; }
+.pipeline-step.step-comp { border-left: 4px solid #8b5cf6; }
+
+/* Code and Stream displays */
+pre.code-display {
+    background-color: #0f172a;
+    color: #38bdf8;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    max-height: 220px;
+    overflow-y: auto;
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+
+/* Escalation Trail (Chain of Responsibility) */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    list-style: none;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: #cbd5e1;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2rem;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--sc-accent);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px var(--sc-accent);
+}
+
+.timeline-marker.resolved {
+    background: var(--sc-success);
+    box-shadow: 0 0 0 2px var(--sc-success);
+}
+
+.timeline-content {
+    background: #ffffff;
+    border: 1px solid var(--sc-border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+/* Footer */
+footer.footer-sc {
+    margin-top: auto;
+    background-color: #ffffff;
+    border-top: 1px solid var(--sc-border);
+    padding: 1.25rem 0;
+    color: var(--sc-text-muted);
+    font-size: 0.85rem;
+}

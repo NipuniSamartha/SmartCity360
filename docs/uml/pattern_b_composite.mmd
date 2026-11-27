@@ -1,0 +1,99 @@
+classDiagram
+    direction TB
+    title Part B - Composite Pattern (Hierarchical Structure of Smart Zones)
+
+    class ZoneComponent {
+        <<interface>>
+        +getId() String
+        +getName() String
+        +getType() ZoneType
+        +shutdownPower() void
+        +restorePower() void
+        +isPowerActive() boolean
+        +reportEnergyUsageKw() double
+        +getAggregatedMetrics() ZoneMetrics
+        +add(component: ZoneComponent) void
+        +remove(component: ZoneComponent) void
+        +getChildren() List~ZoneComponent~
+        +findById(targetId: String) ZoneComponent
+    }
+
+    class BuildingZone {
+        -id: String
+        -name: String
+        -type: ZoneType = BUILDING
+        -buildingUse: String
+        -powerActive: boolean
+        -normalPowerKw: double
+        -standbyPowerKw: double
+        -activeSensors: int
+        -backupGeneratorCapacityKw: double
+        +BuildingZone(id, name, use, normalKw, standbyKw, sensors, backupKw)
+        +shutdownPower() void
+        +restorePower() void
+        +isPowerActive() boolean
+        +reportEnergyUsageKw() double
+        +getAggregatedMetrics() ZoneMetrics
+        +add(component: ZoneComponent) void [throws UnsupportedOperationException]
+        +remove(component: ZoneComponent) void [throws UnsupportedOperationException]
+        +getChildren() List~ZoneComponent~ [empty]
+        +findById(targetId: String) ZoneComponent
+    }
+
+    class ZoneComposite {
+        -id: String
+        -name: String
+        -type: ZoneType
+        -children: List~ZoneComponent~
+        +ZoneComposite(id: String, name: String, type: ZoneType)
+        +shutdownPower() void [recursively calls children]
+        +restorePower() void [recursively calls children]
+        +isPowerActive() boolean
+        +reportEnergyUsageKw() double [sums child values]
+        +getAggregatedMetrics() ZoneMetrics [aggregates children]
+        +add(component: ZoneComponent) void
+        +remove(component: ZoneComponent) void
+        +getChildren() List~ZoneComponent~
+        +findById(targetId: String) ZoneComponent
+    }
+
+    class CityZone {
+        +CityZone(id: String, name: String)
+    }
+
+    class DistrictZone {
+        +DistrictZone(id: String, name: String)
+    }
+
+    class StreetZone {
+        +StreetZone(id: String, name: String)
+    }
+
+    class ZoneType {
+        <<enumeration>>
+        CITY
+        DISTRICT
+        STREET
+        BUILDING
+    }
+
+    class ZoneMetrics {
+        -totalBuildings: int
+        -onlineBuildings: int
+        -offlineBuildings: int
+        -totalPowerConsumptionKw: double
+        -dailyEnergyKWh: double
+        -activeSensors: int
+        -backupGeneratorCapacityKw: double
+    }
+
+    ZoneComponent <|.. BuildingZone : implements (Leaf)
+    ZoneComponent <|.. ZoneComposite : implements (Composite)
+    ZoneComposite o--> ZoneComponent : aggregates children (*)
+
+    ZoneComposite <|-- CityZone : specializes
+    ZoneComposite <|-- DistrictZone : specializes
+    ZoneComposite <|-- StreetZone : specializes
+
+    ZoneComponent ..> ZoneType
+    ZoneComponent ..> ZoneMetrics

@@ -1,0 +1,65 @@
+classDiagram
+    direction TB
+    title Part D - Flyweight Pattern (Efficient Smart Streetlight Management)
+
+    class StreetlightType {
+        <<Flyweight (Intrinsic State)>>
+        -modelCode: String
+        -modelName: String
+        -wattage: int
+        -luminaireType: String
+        -manufacturer: String
+        -colorTempKelvin: int
+        -maxLumens: int
+        -firmwareVersion: String
+        -hardwareCostUsd: double
+        +StreetlightType(...)
+        +operate(context: StreetlightContext, targetBrightness: int, targetStatus: LightStatus) double
+        +getModelCode() String
+        +getWattage() int
+    }
+
+    class StreetlightTypeFactory {
+        <<Flyweight Factory>>
+        -FLYWEIGHT_POOL: Map~String, StreetlightType~
+        +getStreetlightType(...)$ StreetlightType
+        +getExistingType(modelCode: String)$ StreetlightType
+        +getPoolSize()$ int
+        +getAllTypes()$ Collection~StreetlightType~
+    }
+
+    class StreetlightContext {
+        <<Extrinsic State Context>>
+        -id: String
+        -district: String
+        -streetName: String
+        -latitude: double
+        -longitude: double
+        -type: StreetlightType
+        -status: LightStatus
+        -brightnessPercent: int
+        -totalBurningHours: double
+        -totalEnergyKWh: double
+        -lastMaintenanceDate: LocalDate
+        +StreetlightContext(...)
+        +applyCommand(targetBrightness: int, targetStatus: LightStatus) double
+        +getCurrentPowerKw() double
+    }
+
+    class LightStatus {
+        <<enumeration>>
+        ON
+        DIMMED
+        OFF
+        FAULT
+    }
+
+    class StreetlightFlyweightBenchmark {
+        +runBenchmark(count: int)$ BenchmarkResult
+        +runComparativeSuite()$ List~BenchmarkResult~
+    }
+
+    StreetlightTypeFactory o--> StreetlightType : manages pool (*)
+    StreetlightContext o--> StreetlightType : references shared intrinsic flyweight (1)
+    StreetlightContext --> LightStatus
+    StreetlightFlyweightBenchmark ..> StreetlightTypeFactory : measures pool efficiency

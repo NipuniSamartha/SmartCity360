@@ -1,0 +1,121 @@
+classDiagram
+    direction TB
+    title SmartCity360 - Complete Layered System Architecture
+
+    package "Presentation Layer (JSP / Bootstrap 5)" {
+        class DashboardView["dashboard.jsp"]
+        class SecurityStreamView["security-stream.jsp"]
+        class ZoneHierarchyView["zone-hierarchy.jsp"]
+        class ComplaintsView["complaints.jsp"]
+        class StreetlightsView["streetlights.jsp"]
+        class PoliciesView["policies.jsp"]
+    }
+
+    package "Controller / Servlet Layer (Jakarta EE 10)" {
+        class DashboardServlet {
+            +doGet(request, response)
+        }
+        class SecurityStreamServlet {
+            +doGet(request, response)
+            +doPost(request, response)
+        }
+        class ZoneHierarchyServlet {
+            +doGet(request, response)
+            +doPost(request, response)
+        }
+        class ComplaintServlet {
+            +doGet(request, response)
+            +doPost(request, response)
+        }
+        class StreetlightServlet {
+            +doGet(request, response)
+            +doPost(request, response)
+        }
+        class PolicyServlet {
+            +doGet(request, response)
+            +doPost(request, response)
+        }
+        class DemoDataResetServlet {
+            +doPost(request, response)
+        }
+    }
+
+    package "Service Layer" {
+        class EnergySecurityService {
+            +processOutgoingStream()
+            +decodeIncomingStream()
+        }
+        class ZoneHierarchyService {
+            +executePowerShutdown()
+            +executePowerRestoration()
+            +getZoneMetrics()
+            +addBuilding()
+        }
+        class ComplaintEscalationService {
+            +lodgeAndProcessComplaint()
+            +reprocessComplaint()
+            +getAllComplaints()
+        }
+        class StreetlightFleetService {
+            +updateSingleLight()
+            +updateDistrict()
+            +runBenchmark()
+        }
+        class PolicyInterpreterService {
+            +evaluateAll()
+            +evaluateCustomDsl()
+        }
+        class DashboardService {
+            +getSummary()
+        }
+    }
+
+    package "Design Patterns Layer" {
+        class DecoratorModule["Part A: Decorator Pattern<br/>(Security Stream Wrappers)"]
+        class CompositeModule["Part B: Composite Pattern<br/>(Smart Zone Tree)"]
+        class CorModule["Part C: Chain of Responsibility<br/>(Complaint Escalation)"]
+        class FlyweightModule["Part D: Flyweight Pattern<br/>(Streetlight Fleet Optimization)"]
+        class InterpreterModule["Part E: Interpreter Pattern<br/>(Policy Mini-Language DSL)"]
+    }
+
+    package "Persistence Layer (In-Memory Thread-Safe Repositories)" {
+        class EnergyRepository
+        class ZoneRepository
+        class ComplaintRepository
+        class StreetlightRepository
+        class PolicyRepository
+        class AppContext {
+            <<Singleton>>
+            +getInstance()
+            +resetAllData()
+        }
+    }
+
+    DashboardServlet --> DashboardService
+    SecurityStreamServlet --> EnergySecurityService
+    ZoneHierarchyServlet --> ZoneHierarchyService
+    ComplaintServlet --> ComplaintEscalationService
+    StreetlightServlet --> StreetlightFleetService
+    PolicyServlet --> PolicyInterpreterService
+
+    EnergySecurityService --> DecoratorModule
+    ZoneHierarchyService --> CompositeModule
+    ComplaintEscalationService --> CorModule
+    StreetlightFleetService --> FlyweightModule
+    PolicyInterpreterService --> InterpreterModule
+
+    EnergySecurityService --> EnergyRepository
+    ZoneHierarchyService --> ZoneRepository
+    ComplaintEscalationService --> ComplaintRepository
+    StreetlightFleetService --> StreetlightRepository
+    PolicyInterpreterService --> PolicyRepository
+    DashboardService --> ZoneHierarchyService
+    DashboardService --> ComplaintEscalationService
+    DashboardService --> StreetlightFleetService
+    DashboardService --> PolicyInterpreterService
+
+    AppContext o-- EnergyRepository
+    AppContext o-- ZoneRepository
+    AppContext o-- ComplaintRepository
+    AppContext o-- StreetlightRepository
+    AppContext o-- PolicyRepository

@@ -1,0 +1,93 @@
+classDiagram
+    direction TB
+    title Part C - Chain of Responsibility Pattern (Escalation of Citizen Complaints)
+
+    class ComplaintHandler {
+        <<abstract>>
+        #nextHandler: ComplaintHandler
+        #handlerRole: String
+        #handlerName: String
+        +ComplaintHandler(role: String, name: String)
+        +setNext(next: ComplaintHandler) ComplaintHandler
+        +processComplaint(complaint: Complaint)* void
+        #passToNext(complaint: Complaint, reason: String) void
+        #resolve(complaint: Complaint, notes: String) void
+        +getHandlerRole() String
+        +getHandlerName() String
+    }
+
+    class LocalStaffHandler {
+        +processComplaint(complaint: Complaint) void
+    }
+
+    class SupervisorHandler {
+        +processComplaint(complaint: Complaint) void
+    }
+
+    class CityManagerHandler {
+        +processComplaint(complaint: Complaint) void
+    }
+
+    class EmergencyDirectorHandler {
+        +processComplaint(complaint: Complaint) void
+    }
+
+    class EscalationChainFactory {
+        +createStandardChain()$ ComplaintHandler
+        +createCustomChain(handlers: ComplaintHandler...)$ ComplaintHandler
+    }
+
+    class Complaint {
+        -id: String
+        -citizenName: String
+        -contactNumber: String
+        -locationAddress: String
+        -district: String
+        -category: String
+        -description: String
+        -severity: ComplaintSeverity
+        -status: ComplaintStatus
+        -dateSubmitted: LocalDateTime
+        -dateResolved: LocalDateTime
+        -resolvedBy: String
+        -finalResolutionNotes: String
+        -escalationHistory: List~EscalationLogEntry~
+        +addEscalationLog(entry: EscalationLogEntry) void
+    }
+
+    class EscalationLogEntry {
+        -timestamp: LocalDateTime
+        -handlerRole: String
+        -handlerName: String
+        -actionTaken: String
+        -notes: String
+        -terminalResolution: boolean
+    }
+
+    class ComplaintSeverity {
+        <<enumeration>>
+        LOW (Level 1)
+        MEDIUM (Level 2)
+        HIGH (Level 3)
+        CRITICAL (Level 4)
+    }
+
+    class ComplaintStatus {
+        <<enumeration>>
+        SUBMITTED
+        ESCALATED
+        RESOLVED
+        REJECTED
+    }
+
+    ComplaintHandler o--> ComplaintHandler : successor (nextHandler 0..1)
+    ComplaintHandler <|-- LocalStaffHandler : extends (Handles LOW)
+    ComplaintHandler <|-- SupervisorHandler : extends (Handles MEDIUM)
+    ComplaintHandler <|-- CityManagerHandler : extends (Handles HIGH)
+    ComplaintHandler <|-- EmergencyDirectorHandler : extends (Handles CRITICAL)
+
+    EscalationChainFactory ..> ComplaintHandler : wires chain
+    ComplaintHandler ..> Complaint : inspects & resolves
+    Complaint *-- EscalationLogEntry : contains audit trail
+    Complaint --> ComplaintSeverity
+    Complaint --> ComplaintStatus
