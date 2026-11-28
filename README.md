@@ -1,290 +1,424 @@
-# SmartCity360 - Municipal Management Platform
-### JIAT Object Oriented Design Patterns II Final Assessment (JIAT/OODP II/EX/01)
-**UrbanTech Solutions &bull; Java Institute for Advanced Technology**
+# 🏙️ SmartCity360 – Municipal Management Platform
+
+### A Smart City Management System powered by Java 17, Jakarta EE 10 and Object-Oriented Design Patterns
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" alt="Java 17">
+  <img src="https://img.shields.io/badge/Jakarta%20EE-10-blue" alt="Jakarta EE 10">
+  <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven" alt="Maven">
+  <img src="https://img.shields.io/badge/Payara-6-3B8C6E" alt="Payara 6">
+  <img src="https://img.shields.io/badge/JUnit-5-green?logo=junit5" alt="JUnit 5">
+  <img src="https://img.shields.io/badge/License-Academic%20Project-lightgrey" alt="Academic Project">
+</p>
+
+<p align="center">
+  <b>JIAT – Object Oriented Design Patterns II Final Assessment</b><br>
+  JIAT/OODP II/EX/01<br>
+  UrbanTech Solutions
+</p>
 
 ---
 
-## 1. Project Overview
+## 📌 Table of Contents
 
-**SmartCity360** is an enterprise-grade digital smart city management platform developed to manage municipal infrastructure, devices, public services, and resident interactions. The system integrates energy grid telemetry monitoring, hierarchical smart zone administration, citizen incident escalation, smart streetlight fleet optimization, and municipal policy enforcement through a Domain-Specific Language (DSL).
-
-This project fulfills all compulsory requirements for **Parts A, B, C, D, E, and F** of the JIAT Object Oriented Design Patterns II Final Assessment:
-
-| Assessment Part | Municipal Domain Requirement | Design Pattern Implemented | Key Benefit |
-| :--- | :--- | :--- | :--- |
-| **Part A** | Dynamic Security Wrappers for Data Streams | **Decorator Pattern** | Composable authentication (HMAC-SHA256), encryption (AES-128/CBC), and compression (GZIP) without altering core telemetry stream logic. |
-| **Part B** | Hierarchical Structure of Smart Zones | **Composite Pattern** | Uniform execution of operations (`shutdownPower`, `restorePower`, `reportEnergyUsageKw`) identically across City &rarr; District &rarr; Street &rarr; Building. |
-| **Part C** | Escalation of Citizen Complaints | **Chain of Responsibility** | Decoupled request dispatching through an escalation hierarchy based on severity (Local Staff &rarr; Supervisor &rarr; City Manager &rarr; Emergency Director) with complete audit trail traceability. |
-| **Part D** | Efficient Management of Smart Streetlights | **Flyweight Pattern** | Shared intrinsic luminaire specifications + lightweight extrinsic telemetry/coordinates, yielding **42%–53% measured live JVM heap savings (85.4% theoretical per-instance footprint reduction)** across 50,000+ units. |
-| **Part E** | Interpreting City Policies Defined in DSL | **Interpreter Pattern** | Dynamic parsing and evaluation of municipal bylaws (noise limits, delivery windows, congestion tariffs, speed zones) via an Abstract Syntax Tree (AST). |
-| **Part F** | Demonstration, VIVA, and Documentation | **Full Enterprise Web App** | Professional responsive UI, in-memory repositories with realistic data, comprehensive test suite, UML diagrams, academic report, and 10–15 min video script. |
-
----
-
-## 2. Technology Stack & Prerequisites
-
-- **Language:** Java 17 (LTS)
-- **Build Tool:** Apache Maven 3.8+
-- **Enterprise Platform:** Jakarta EE 10 (Servlet 6.0, JSP 3.1, JSTL 3.0)
-- **Deployment Server Target:** Payara Server 6 (Jakarta EE 10 verified target)
-- **IDE Compatibility:** IntelliJ IDEA 2023+, Eclipse, Apache NetBeans 18+
-- **Frontend / Styling:** HTML5, CSS3, JavaScript (ES6+), Bootstrap 5.3 (CDN), FontAwesome 6 (CDN)
-- **Testing Framework:** JUnit 5.10.2 (Jupiter)
-- **Persistence:** High-performance, thread-safe in-memory repositories (`ConcurrentHashMap`, `CopyOnWriteArrayList`) with zero external database configuration required.
+- [Project Overview](#-project-overview)
+- [Key Features](#-key-features)
+- [Design Patterns](#-design-patterns-implemented)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Building and Testing](#-building-and-testing)
+- [Deployment](#-deployment)
+- [Application Modules](#-application-modules)
+- [Documentation](#-documentation)
+- [Screenshots](#-screenshots)
+- [Project Information](#-project-information)
 
 ---
 
-## 3. Project Directory Structure
+## 🌆 Project Overview
 
+**SmartCity360** is a web-based municipal management platform designed to demonstrate how modern software engineering principles and Object-Oriented Design Patterns can be applied to smart city infrastructure and public service management.
+
+The system provides a centralized platform for managing:
+
+- Energy grid telemetry and secure data streams.
+- Hierarchical smart city zones and infrastructure.
+- Citizen complaints and incident escalation.
+- Smart streetlight fleets and resource optimization.
+- Municipal policies through a custom Domain-Specific Language (DSL).
+
+This project was developed for the JIAT Object Oriented Design Patterns II Final Assessment and addresses all six assessment sections (Parts A–F).
+
+## ✨ Key Features
+
+| Module | Description |
+|---|---|
+| Executive Dashboard | Centralized city monitoring, KPIs and system overview |
+| Security Stream | Authentication, encryption and compression of telemetry data |
+| Smart Zone Management | Hierarchical city, district, street and building administration |
+| Complaint Management | Severity-based complaint handling and escalation |
+| Streetlight Management | Shared streetlight models and fleet optimization |
+| Policy Management | Custom DSL parsing and municipal policy evaluation |
+
+### Highlights
+
+- Responsive web-based user interface.
+- MVC-based application structure.
+- Thread-safe in-memory data repositories.
+- Dynamic operations and realistic sample data.
+- Interactive policy evaluation.
+- Unit testing with JUnit 5.
+- UML diagrams and academic documentation.
+
+## 🧩 Design Patterns Implemented
+
+The application demonstrates five major Object-Oriented Design Patterns.
+
+### 1. Decorator Pattern – Secure Data Streams
+
+**Assessment Part A**
+
+Implements dynamically configurable security layers around energy telemetry streams.
+
+- HMAC-SHA256 authentication.
+- AES-128/CBC encryption.
+- GZIP compression.
+- Reversible data processing pipeline.
+
+### 2. Composite Pattern – Smart City Zones
+
+**Assessment Part B**
+
+Represents the hierarchical structure of a smart city.
+
+```text
+City
+ └── District
+      └── Street
+           └── Building
 ```
+
+Supports uniform operations such as:
+
+- Shutdown power.
+- Restore power.
+- Report energy consumption.
+
+### 3. Chain of Responsibility – Complaint Escalation
+
+**Assessment Part C**
+
+Processes citizen complaints through a hierarchical escalation chain.
+
+```text
+Local Staff
+    ↓
+Supervisor
+    ↓
+City Manager
+    ↓
+Emergency Director
+```
+
+Escalation is determined by complaint severity, with an auditable processing history.
+
+### 4. Flyweight Pattern – Smart Streetlights
+
+**Assessment Part D**
+
+Reduces memory overhead by sharing intrinsic streetlight specifications across multiple streetlight instances.
+
+- Shared flyweight objects.
+- Lightweight extrinsic state.
+- District-level batch operations.
+- Memory scalability benchmarking.
+
+The project benchmark reports approximately 42%–53% measured live JVM heap savings under its tested conditions.
+
+### 5. Interpreter Pattern – Municipal Policy DSL
+
+**Assessment Part E**
+
+Provides a custom language for interpreting municipal policies.
+
+Example:
+
+```text
+airQualityAqi > 120 OR
+(zone == 'DOWNTOWN' AND hour BETWEEN 7 AND 9)
+```
+
+Includes:
+
+- Expression parsing.
+- Abstract Syntax Tree (AST).
+- Boolean operators.
+- Comparison expressions.
+- Time-range evaluation.
+- Dynamic policy evaluation.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Version / Usage |
+|---|---|
+| Java | 17 |
+| Jakarta EE | 10 |
+| Servlet API | 6.0.0 |
+| JSP API | 3.1.1 |
+| JSTL | 3.0 |
+| Apache Maven | 3.8+ |
+| Payara Server | 6 |
+| HTML5 | Frontend |
+| CSS3 | Styling |
+| JavaScript | ES6+ |
+| Bootstrap | 5.3 |
+| Gson | 2.10.1 |
+| JUnit Jupiter | 5.10.2 |
+| Persistence | Thread-safe in-memory repositories |
+
+**Development Tools:** IntelliJ IDEA, Apache NetBeans and Eclipse.
+
+---
+
+## 🏗️ System Architecture
+
+SmartCity360 follows a layered MVC-oriented architecture.
+
+```text
+          Web Browser
+               |
+               v
+       JSP / HTML / CSS / JS
+               |
+               v
+       Jakarta Servlet Layer
+          (Controllers)
+               |
+               v
+        Business Service Layer
+               |
+               v
+       Design Pattern Layer
+               |
+               v
+       Repository Layer
+               |
+               v
+       In-Memory Data Storage
+```
+
+### Main Application Packages
+
+- `context` – Application context and dependency management.
+- `controller` – Jakarta Servlet controllers.
+- `model` – Domain entities and data transfer objects.
+- `pattern` – Five design pattern implementations.
+- `repository` – In-memory data repositories.
+- `service` – Business logic and application services.
+
+---
+
+## 📁 Project Structure
+
+```text
 SmartCity360_OODP_II_Project/
-├── pom.xml                                  <- Maven Project Object Model (Java 17, Jakarta EE 10)
-├── README.md                                <- Project guide, setup instructions, & troubleshooting
-├── ACADEMIC_PROJECT_REPORT.md               <- Comprehensive JIAT Academic Report (Parts A - F)
-├── VIVA_PRESENTATION_AND_VIDEO_SCRIPT.md    <- 10-15 minute recorded demo video script
+│
+├── pom.xml
+├── README.md
+├── ACADEMIC_PROJECT_REPORT.md
+├── ACADEMIC_PROJECT_REPORT.html
+├── SmartCity360_Academic_Report.pdf
+├── VIVA_PRESENTATION_AND_VIDEO_SCRIPT.md
+│
 ├── docs/
-│   └── uml/                                 <- Mermaid UML source files
-│       ├── system_architecture.mmd          <- System layered architecture
-│       ├── pattern_a_decorator.mmd          <- Decorator Pattern class diagram
-│       ├── pattern_b_composite.mmd          <- Composite Pattern class diagram
-│       ├── pattern_c_chain_of_responsibility.mmd <- Chain of Resp. class diagram
-│       ├── pattern_d_flyweight.mmd          <- Flyweight Pattern class diagram
-│       └── pattern_e_interpreter.mmd        <- Interpreter Pattern class diagram
+│   └── uml/
+│       ├── system_architecture.mmd
+│       ├── pattern_a_decorator.mmd
+│       ├── pattern_b_composite.mmd
+│       ├── pattern_c_chain_of_responsibility.mmd
+│       ├── pattern_d_flyweight.mmd
+│       └── pattern_e_interpreter.mmd
+│
 └── src/
     ├── main/
     │   ├── java/com/smartcity/
-    │   │   ├── context/                     <- AppContext singleton & dependency container
-    │   │   │   └── AppContext.java
-    │   │   ├── controller/                  <- Jakarta Servlets (MVC Controllers)
-    │   │   │   ├── DashboardServlet.java
-    │   │   │   ├── SecurityStreamServlet.java
-    │   │   │   ├── ZoneHierarchyServlet.java
-    │   │   │   ├── ComplaintServlet.java
-    │   │   │   ├── StreetlightServlet.java
-    │   │   │   ├── PolicyServlet.java
-    │   │   │   └── DemoDataResetServlet.java
-    │   │   ├── model/                       <- Domain entities & DTOs
-    │   │   │   ├── EnergyPayload.java
-    │   │   │   ├── StreamProcessingResult.java
-    │   │   │   ├── ZoneType.java
-    │   │   │   ├── ZoneMetrics.java
-    │   │   │   ├── ComplaintSeverity.java
-    │   │   │   ├── ComplaintStatus.java
-    │   │   │   ├── EscalationLogEntry.java
-    │   │   │   ├── Complaint.java
-    │   │   │   ├── LightStatus.java
-    │   │   │   ├── StreetlightModelConfig.java
-    │   │   │   ├── StreetlightRecord.java
-    │   │   │   ├── PolicyRule.java
-    │   │   │   └── PolicyEvaluationResult.java
+    │   │   ├── context/
+    │   │   ├── controller/
+    │   │   ├── model/
     │   │   ├── pattern/
-    │   │   │   ├── decorator/               <- Part A: Decorator Pattern
-    │   │   │   │   ├── DataStream.java
-    │   │   │   │   ├── EnergyMeterDataStream.java
-    │   │   │   │   ├── DataStreamSecurityDecorator.java
-    │   │   │   │   ├── AuthenticationDecorator.java
-    │   │   │   │   ├── EncryptionDecorator.java
-    │   │   │   │   ├── CompressionDecorator.java
-    │   │   │   │   └── StreamPipelineBuilder.java
-    │   │   │   ├── composite/               <- Part B: Composite Pattern
-    │   │   │   │   ├── ZoneComponent.java
-    │   │   │   │   ├── BuildingZone.java
-    │   │   │   │   ├── ZoneComposite.java
-    │   │   │   │   ├── CityZone.java
-    │   │   │   │   ├── DistrictZone.java
-    │   │   │   │   └── StreetZone.java
-    │   │   │   ├── cor/                     <- Part C: Chain of Responsibility
-    │   │   │   │   ├── ComplaintHandler.java
-    │   │   │   │   ├── LocalStaffHandler.java
-    │   │   │   │   ├── SupervisorHandler.java
-    │   │   │   │   ├── CityManagerHandler.java
-    │   │   │   │   ├── EmergencyDirectorHandler.java
-    │   │   │   │   └── EscalationChainFactory.java
-    │   │   │   ├── flyweight/               <- Part D: Flyweight Pattern
-    │   │   │   │   ├── StreetlightType.java
-    │   │   │   │   ├── StreetlightTypeFactory.java
-    │   │   │   │   ├── StreetlightContext.java
-    │   │   │   │   └── StreetlightFlyweightBenchmark.java
-    │   │   │   └── interpreter/             <- Part E: Interpreter Pattern
-    │   │   │       ├── PolicyContext.java
-    │   │   │       ├── Expression.java
-    │   │   │       ├── ComparisonExpression.java
-    │   │   │       ├── TimeRangeExpression.java
-    │   │   │       ├── BooleanLiteralExpression.java
-    │   │   │       ├── AndExpression.java
-    │   │   │       ├── OrExpression.java
-    │   │   │       ├── NotExpression.java
-    │   │   │       └── PolicyDslParser.java
-    │   │   ├── repository/                  <- In-Memory Repositories
-    │   │   │   ├── EnergyRepository.java
-    │   │   │   ├── ZoneRepository.java
-    │   │   │   ├── ComplaintRepository.java
-    │   │   │   ├── StreetlightRepository.java
-    │   │   │   └── PolicyRepository.java
-    │   │   └── service/                     <- Business Service Layer
-    │   │       ├── EnergySecurityService.java
-    │   │       ├── ZoneHierarchyService.java
-    │   │       ├── ComplaintEscalationService.java
-    │   │       ├── StreetlightFleetService.java
-    │   │       ├── PolicyInterpreterService.java
-    │   │       └── DashboardService.java
+    │   │   ├── repository/
+    │   │   └── service/
+    │   │
     │   └── webapp/
     │       ├── assets/
-    │       │   ├── css/smartcity.css
-    │       │   └── js/smartcity.js
     │       └── WEB-INF/
-    │           ├── web.xml                  <- Deployment Descriptor (Jakarta EE 10)
     │           └── views/
-    │               ├── common/
-    │               │   ├── header.jsp
-    │               │   ├── navbar.jsp
-    │               │   ├── alerts.jsp
-    │               │   └── footer.jsp
-    │               ├── dashboard.jsp
-    │               ├── security-stream.jsp
-    │               ├── zone-hierarchy.jsp
-    │               ├── complaints.jsp
-    │               ├── streetlights.jsp
-    │               └── policies.jsp
-    └── test/java/com/smartcity/test/        <- JUnit 5 Test Suite
-        ├── DecoratorPatternTest.java
-        ├── CompositePatternTest.java
-        ├── ChainOfResponsibilityTest.java
-        ├── FlyweightPatternTest.java
-        └── InterpreterPatternTest.java
+    │
+    └── test/
+        └── java/com/smartcity/test/
 ```
 
 ---
 
-## 4. Building the Project (Maven)
+## 🚀 Getting Started
 
-Open a terminal in the root project folder (`SmartCity360_OODP_II_Project`):
+### Prerequisites
+
+Install the following software:
+
+1. Java Development Kit (JDK) 17.
+2. Apache Maven 3.8 or later.
+3. Payara Server 6.
+4. IntelliJ IDEA, NetBeans or another Java IDE.
+5. Git.
+
+### Clone the Repository
 
 ```bash
-# 1. Clean previous build artifacts and compile
-mvn clean compile
+git clone https://github.com/NipuniSamartha/SmartCity360.git
+```
 
-# 2. Run all unit tests
-mvn test
+### Navigate to the Project
 
-# 3. Package WAR application
+```bash
+cd SmartCity360
+```
+
+### Build the Application
+
+```bash
 mvn clean package
 ```
 
-Upon successful build, Maven produces the deployable artifact:
-`target/SmartCity360.war`
+The generated WAR file will be available at:
+
+```text
+target/SmartCity360.war
+```
+
+**Note:** The application uses in-memory repositories and does not require MySQL or another external database.
 
 ---
 
-## 5. Deployment Instructions
+## 🧪 Building and Testing
 
-### Option A: Deployment to Payara Server 6 (Recommended)
+Run the following commands from the project root directory.
 
-1. Start Payara Server 6:
-   ```bash
-   asadmin start-domain
-   ```
-2. Deploy the WAR file via Payara CLI:
-   ```bash
-   asadmin deploy --contextroot /SmartCity360 target/SmartCity360.war
-   ```
-3. Alternatively, copy `target/SmartCity360.war` directly into the Payara autodeploy directory:
-   `<PAYARA_HOME>/glassfish/domains/domain1/autodeploy/`
-4. Access the web application at:
-   `http://localhost:8080/SmartCity360/`
+**Compile:**
 
-### Option B: Running in IntelliJ IDEA / NetBeans
+```bash
+mvn clean compile
+```
 
-1. Open the project folder as an existing Maven project.
-2. In IntelliJ IDEA:
-   - Go to **Run** &rarr; **Edit Configurations...** &rarr; Add New Configuration (+).
-   - Select **Payara Server** &rarr; **Local**.
-   - In the **Deployment** tab, add `SmartCity360:war` artifact with Application Context `/SmartCity360`.
-   - Click **Run** or **Debug**.
-3. In Apache NetBeans:
-   - Right-click the project &rarr; **Properties** &rarr; **Run**.
-   - Set Server to **Payara Server**.
-   - Right-click project &rarr; **Run**.
+**Run Unit Tests:**
+
+```bash
+mvn test
+```
+
+**Build the Deployable WAR:**
+
+```bash
+mvn clean package
+```
+
+JUnit tests cover the five implemented design patterns.
 
 ---
 
-## 6. Application URLs & Navigation Guide
+## 🌐 Deployment
 
-| Module | URL | Feature Description |
-| :--- | :--- | :--- |
-| **Executive Dashboard** | `http://localhost:8080/SmartCity360/` or `/dashboard` | System overview, live KPIs, grid load stats, pattern cards, and reset control. |
-| **Part A: Decorator** | `http://localhost:8080/SmartCity360/security-stream` | Dynamic security stream workbench: toggles authentication, encryption, and compression; reversible decryption. |
-| **Part B: Composite** | `http://localhost:8080/SmartCity360/zone-hierarchy` | Hierarchical smart zone tree: triggers uniform shutdown/restore commands and aggregates energy kW at any tier. |
-| **Part C: Chain of Resp.** | `http://localhost:8080/SmartCity360/complaints` | Citizen incident portal: dispatches complaints based on severity (Low, Medium, High, Critical) with traceable audit trails. |
-| **Part D: Flyweight** | `http://localhost:8080/SmartCity360/streetlights` | Streetlight fleet management: shared luminaire pool, district batch operations, and live memory scalability benchmark. |
-| **Part E: Interpreter** | `http://localhost:8080/SmartCity360/policies` | Municipal policy engine: ambient telemetry slider simulator, AST parser, and interactive custom DSL playground. |
-| **Data Reset Utility** | `http://localhost:8080/SmartCity360/reset-demo-data` | Resets all in-memory repository states back to initial seed data. |
+### Deploy using Payara Server 6
 
----
+Start the Payara domain:
 
-## 7. Demo Workflow for Every Pattern
+```bash
+asadmin start-domain domain1
+```
 
-### Workflow 1: Dynamic Security Stream (Decorator Pattern)
-1. Navigate to **Part A: Decorator** (`/security-stream`).
-2. Click any sample meter button (e.g. `MTR-DOWNTOWN-101`) to load realistic energy telemetry JSON.
-3. Toggle the decorator layers using the switches:
-   - Enable **Authentication** (HMAC-SHA256 signature).
-   - Enable **Encryption** (AES-128-CBC cipher).
-   - Enable **Compression** (GZIP stream deflate).
-4. Click **Transmit Through Decorated Pipeline**.
-5. Observe the active pipeline steps, compressed ratio, and output ciphertext packet.
-6. Copy the secured packet, paste into the **Telemetry Receiver** form, and click **Verify, Decrypt & Decompress**.
-7. Confirm that the original JSON telemetry is recovered with cryptographic integrity verified.
+Deploy the application:
 
-### Workflow 2: Hierarchical Smart Zones (Composite Pattern)
-1. Navigate to **Part B: Composite** (`/zone-hierarchy`).
-2. Inspect the top-level Metropolis KPI summary cards (aggregated kW, energized facilities).
-3. Click **Shutdown District** on *Downtown Financial & Civic District*.
-4. Notice that power is cut off across all descendant streets (Grand Ave, Market St) and buildings (City Hall, Bank Tower), and total city load drops accordingly.
-5. Click **Shutdown Building** on a specific facility (e.g. *Metro City Hall*), observing individual state transition without affecting peer facilities.
-6. Click **Add Facility Leaf** in the top bar to dynamically add a new building leaf into any street composite at runtime.
+```bash
+asadmin deploy --contextroot /SmartCity360 target/SmartCity360.war
+```
 
-### Workflow 3: Citizen Complaint Escalation (Chain of Responsibility)
-1. Navigate to **Part C: Chain of Resp.** (`/complaints`).
-2. Click the quick preset button **Low (Staff)** and click **Dispatch Through Escalation Chain**.
-   - Notice that Local Field Staff resolves the issue immediately in 1 step.
-3. Click the quick preset button **High (City Mgr)** and submit.
-   - Notice that Local Field Staff inspects and escalates &rarr; Supervisor inspects and escalates &rarr; City Manager resolves with authorized contractor dispatch.
-4. Click the quick preset button **Critical (Emergency)** and submit.
-   - Observe full escalation to the Disaster Management & Emergency Response Directorate.
-5. In the complaints table, click **Audit Trail** to view the chronological timeline of timestamps, officer names, roles, and action notes.
+Open the application:
 
-### Workflow 4: Smart Streetlight Fleet (Flyweight Pattern)
-1. Navigate to **Part D: Flyweight** (`/streetlights`).
-2. Review the **Shared Intrinsic Flyweight Pool** table: only 4 `StreetlightType` instances exist in heap memory for the entire city!
-3. Review the **Scalability & Memory Footprint Benchmark** table:
-   - Compare naive heavyweight allocation vs. Flyweight allocation at 1,000, 10,000, and 50,000 units.
-   - Note the **42%–53% measured net live heap savings (85.4% theoretical per-instance footprint reduction)** and elimination of string duplication.
-4. In the **Batch District Lighting Command** panel, select a district, adjust brightness to 40%, choose *DIMMED*, and click **Apply Batch Command**.
-5. Observe all streetlights in that district adjust their active power draw via the shared flyweight method.
+```text
+http://localhost:8080/SmartCity360/
+```
 
-### Workflow 5: Municipal Policy DSL (Interpreter Pattern)
-1. Navigate to **Part E: Interpreter** (`/policies`).
-2. Set the ambient telemetry sliders:
-   - Zoning: `RESIDENTIAL`
-   - Time of Day: `23h:00` (11 PM)
-   - Noise Level: `65 dB`
-3. Click **Evaluate All Active Policies Against Telemetry**.
-4. Observe that *POL-001 (Residential Nighttime Noise Limit)* is marked **TRIGGERED / VIOLATION**, showing the AST evaluation trace and automated citation consequence.
-5. Move the Noise Level slider down to `45 dB` and re-evaluate: notice the rule status flips to **COMPLIANT**.
-6. In the **Ad-Hoc Custom DSL Expression Playground**, type:
-   `airQualityAqi > 120 OR (zone == 'DOWNTOWN' AND hour BETWEEN 7 AND 9)`
-   and click **Parse & Interpret Custom Expression** to see custom AST generation and dynamic evaluation.
+### Supported Environment
+
+- Java 17.
+- Jakarta EE 10.
+- Payara Server 6.
 
 ---
 
-## 8. Troubleshooting & FAQ
+## 🖥️ Application Modules
 
-- **Q: Do I need to configure MySQL, PostgreSQL, or an external database?**
-  - **A:** No. SmartCity360 uses thread-safe in-memory repositories initialized by `AppContext`. The application starts instantly and runs with zero external configuration.
-- **Q: How do I restore clean sample data if I modified states during testing?**
-  - **A:** Click the **Reset Data** button in the navigation bar, or navigate to `/reset-demo-data`.
-- **Q: Payara fails to start with port conflict on 8080?**
-  - **A:** Change the HTTP listener port using `asadmin set configs.config.server-config.network-config.network-listeners.network-listener.http-listener-1.port=8090`.
-- **Q: ClassNotFoundException or Jakarta namespace issues?**
-  - **A:** This project uses Jakarta EE 10 (`jakarta.servlet.*`). Ensure you are deploying to Payara Server 6+. Do not deploy to older Java EE 8 servers (such as Payara 5 or GlassFish 4/5) which use the legacy `javax.*` namespace.
+| Module | Application URL |
+|---|---|
+| Executive Dashboard | `/SmartCity360/` |
+| Security Stream | `/SmartCity360/security-stream` |
+| Smart Zone Hierarchy | `/SmartCity360/zone-hierarchy` |
+| Complaint Management | `/SmartCity360/complaints` |
+| Streetlight Management | `/SmartCity360/streetlights` |
+| Municipal Policy Engine | `/SmartCity360/policies` |
+| Demo Data Reset | `/SmartCity360/reset-demo-data` |
+
+---
+
+## 📚 Documentation
+
+Additional project documentation is available in this repository.
+
+| Document | Description |
+|---|---|
+| [Academic Project Report](ACADEMIC_PROJECT_REPORT.md) | Complete academic report |
+| [PDF Academic Report](SmartCity360_Academic_Report.pdf) | PDF report |
+| [HTML Academic Report](ACADEMIC_PROJECT_REPORT.html) | HTML report |
+| [VIVA & Video Script](VIVA_PRESENTATION_AND_VIDEO_SCRIPT.md) | Presentation and demonstration guide |
+| [UML Diagrams](docs/uml/) | System and design pattern diagrams |
+
+---
+
+## 📸 Screenshots
+
+Application screenshots will be added here as the portfolio gallery is prepared.
+
+Planned screenshots:
+
+- Executive Dashboard
+- Security Stream Workbench
+- Smart Zone Hierarchy
+- Complaint Escalation
+- Streetlight Fleet Management
+- Municipal Policy DSL Playground
+
+---
+
+## 👨‍💻 Project Information
+
+**Project:** SmartCity360 – Municipal Management Platform
+
+**Institution:** Java Institute for Advanced Technology (JIAT)
+
+**Assessment:** Object Oriented Design Patterns II
+
+**Assessment Code:** JIAT/OODP II/EX/01
+
+**GitHub:** [NipuniSamartha](https://github.com/NipuniSamartha)
+
+**Repository:** [SmartCity360](https://github.com/NipuniSamartha/SmartCity360)
+
+---
+
+<p align="center">
+  <b>SmartCity360 – Building Smarter Cities Through Software Engineering.</b>
+</p>
